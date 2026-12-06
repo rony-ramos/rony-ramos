@@ -1,62 +1,38 @@
-# Rony Ramos
+<h1 align="center">Rony Ramos</h1>
 
-**Information Systems Engineering @ USIL · Lima, Peru**
+<p align="center"><strong>Applied AI · Data Engineering · Optimization</strong><br>
+Information Systems Engineering @ USIL · Lima, Peru</p>
 
-I engineer AI, data and optimization systems end to end, from model evaluation to cloud deployment.
-Interests: data-centric AI, evaluation and reliability of AI systems, document intelligence, parallel computing, cryptanalysis, mathematical optimization.
+<p align="center">
+  <a href="https://www.linkedin.com/in/rony-ramos-arevalo-247668244/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square"></a>
+  <a href="https://huggingface.co/prxhh"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&amp;logo=huggingface&amp;logoColor=202124"></a>
+</p>
 
----
+## 🧾 Invoice Agent
 
-## Featured work
+Extracts structured data from handwritten Spanish invoices with OCR, fine-tuned TrOCR and a Foundry vision-language model. Field cross-checks and schema validation flag discrepancies.
 
-### Applied AI & document intelligence
+**Handwritten character error rate (CER): 28.46% → 0.33%** on 1,000 held-out synthetic samples.
 
-**[Invoice_Agent](https://github.com/rony-ramos/Invoice_Agent)** · [live demo](https://ca-invoice-agent-web-dev.calmrock-a2652613.northcentralus.azurecontainerapps.io) · [models & dataset (gated)](https://huggingface.co/prxhh)
+[![Source code](https://img.shields.io/badge/Source%20code-24292F?style=flat-square&logo=github)](https://github.com/rony-ramos/Invoice_Agent)
+[![Live demo](https://img.shields.io/badge/Live%20demo-0067B8?style=flat-square)](https://ca-invoice-agent-web-dev.calmrock-a2652613.northcentralus.azurecontainerapps.io/)
+[![Models and dataset (gated)](https://img.shields.io/badge/Models%20%26%20data%20%28gated%29-FFD21E?style=flat-square&logo=huggingface&logoColor=202124)](https://huggingface.co/prxhh)
 
-Extracts structured data from handwritten Spanish invoices without trusting a VLM blindly: RapidOCR with deterministic routing to a fine-tuned TrOCR, a Foundry VLM for structuring, cross-checks against local reads, and strict Decimal / JSON Schema validation.
+## 🛠️ More projects
 
-- Synthetic evaluation: handwritten CER 0.2846 → 0.0033 on a held-out 1,000-sample split of a 5,000-invoice synthetic dataset; 0 silent errors on a 24-invoice synthetic head-to-head benchmark. These are not production accuracy figures; real-world evaluation is pending.
-- 708 offline tests; deployed on Azure Container Apps with Bicep, managed identity and no shared keys.
+| Area | Project | What it does |
+| :--- | :--- | :--- |
+| 📊 Data | [YouTube Observatory](https://github.com/rony-ramos/Observatory_yt_discovery) | Discovers research videos with versioned queries and traceable runs. |
+| ⚙️ Optimization | [MiniZinc + FiberSCIP](https://github.com/rony-ramos/minizinc-fscip-integration) · [Rootless setup](https://github.com/rony-ramos/minizinc-fscip-dojocrypt) | Connects MiniZinc to a parallel solver. |
+| 🔐 Cryptanalysis | [CLAASP](https://github.com/Crypto-TII/claasp) · [#375](https://github.com/Crypto-TII/claasp/pull/375) · [#402](https://github.com/Crypto-TII/claasp/pull/402) | Two merged contributions covering the IDEA block cipher and MiniZinc modeling. |
+| 👁️ Computer vision | [Vision MVP](https://github.com/rony-ramos/Vision-MVP) | Inspects tray placement and monitors operator ergonomics. |
+| 🧩 Software systems | [Hospital Inventory](https://github.com/rony-ramos/SistemaHospitalarioInventario) · [Fleet Routing DSS](https://github.com/rony-ramos/SistemaOptimizacionRodrik_DSS) | Java/MySQL inventory backend and mixed-integer fleet routing. |
 
-### Data engineering & automation
+## 💻 Core tools
 
-**[Observatory_yt_discovery](https://github.com/rony-ramos/Observatory_yt_discovery)**
-
-Traceable discovery of YouTube videos for higher-education research without consuming search-API quota: yt-dlp queries planned from a versioned keyword dictionary, metadata enrichment, and filters by institution, source country, date and minimum comments.
-
-- Every run writes a manifest, raw results and rejection reasons; an experiment suite compares five keyword-dictionary profiles.
-
-### Software architecture & backend systems
-
-**[SistemaHospitalarioInventario](https://github.com/rony-ramos/SistemaHospitalarioInventario)**
-
-Layered Java EE backend (servlets, services, DAO, beans) for hospital purchase orders and supply intake, with MySQL seeded through Docker Compose and Mockito tests.
-
-### Mathematical optimization & parallel computing
-
-**[minizinc-fscip-integration](https://github.com/rony-ramos/minizinc-fscip-integration)** + [minizinc-fscip-dojocrypt](https://github.com/rony-ramos/minizinc-fscip-dojocrypt)
-
-FiberSCIP runs as an external orchestrator, not a library, so MiniZinc cannot call it natively. This layer adds a solver config, a wrapper that maps MiniZinc flags to FiberSCIP, and a normalizer that turns its logs into FlatZinc solutions. The companion repo installs SCIP 10.0.0 and MiniZinc 2.9.4 rootless, with no sudo, in 7 idempotent phases.
-
-**[SistemaOptimizacionRodrik_DSS](https://github.com/rony-ramos/SistemaOptimizacionRodrik_DSS)**
-
-Desktop decision-support app that drives a LINGO mixed-integer model over SQL Server for fleet routing and truck assignment under a budget constraint.
-
-- Tightened the Big-M coefficient (10,000 → 400) and set a 0.1% MIP-gap tolerance to shorten solve times.
-
-### Cryptanalysis & scientific computing
-
-**[Crypto-TII/claasp](https://github.com/Crypto-TII/claasp)**: TII's library for automated analysis of symmetric primitives.
-
-- Two merged pull requests: IDEA block cipher with an IDEA_MODMUL component and vectorized evaluation ([#375](https://github.com/Crypto-TII/claasp/pull/375)), and standardized MiniZinc variable and constraint handling ([#402](https://github.com/Crypto-TII/claasp/pull/402)).
-
-**Also:** [Vision-MVP](https://github.com/rony-ramos/Vision-MVP), a multi-process computer-vision prototype for tray-placement inspection and operator ergonomics monitoring, with SQLite persistence and a Streamlit dashboard.
-
-## Stack
-
-**AI/ML** PyTorch · Hugging Face Transformers · TrOCR · RapidOCR · OpenCV · MediaPipe · YOLO-World  
-**Backend & data** Python · FastAPI · Gradio · Java (Servlets, Maven) · SQL Server · MySQL · SQLite  
-**Optimization** MiniZinc · SCIP / FiberSCIP · LINGO · CLAASP  
-**Cloud & infra** Azure Container Apps · Bicep · Docker · Cloudflare Turnstile
-
-[LinkedIn](https://www.linkedin.com/in/rony-ramos-arevalo-247668244/) · [Hugging Face](https://huggingface.co/prxhh)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-AB2A16?style=flat-square&logo=pytorch&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-007F73?style=flat-square&logo=fastapi&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-0969DA?style=flat-square&logo=docker&logoColor=white)
+![Azure](https://img.shields.io/badge/Azure-0067B8?style=flat-square)
+![MiniZinc](https://img.shields.io/badge/MiniZinc-51459E?style=flat-square)
